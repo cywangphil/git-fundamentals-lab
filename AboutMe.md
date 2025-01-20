@@ -17,4 +17,4 @@ The fun fact that I shared on the first day of class was FILL_ME_IN.
 
 This is a fun picture of me doing something that I enjoy:
 
-![fun picture](fun_picture.png)
+![fun picture](images/fun_picture.png)
