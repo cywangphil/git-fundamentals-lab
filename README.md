@@ -15,7 +15,7 @@ This week we will go through a very simple git workflow to get you familiar with
 1. Switch to the `about_me` branch.
 1. Edit `AboutMe.md` to replace all of the `FILL_ME_IN` placeholders with your own information.
 1. Add and commit these text changes with a meaningful commit message.
-1. Add and commit a new image called `fun_picture.png` to complete that section of the `AboutMe.md` file.
+1. Add and commit a new image file named `fun_picture.png` in a directory called `images/` to complete that section of the `AboutMe.md` file.
 1. Push this updated branch to the remote of your GitLab repository.  
 1. Confirm that you see your changes on the GitLab website.
 
