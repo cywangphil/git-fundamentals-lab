@@ -1,0 +1,33 @@
+stages:
+  - test
+  - tag_check
+
+check_image_existence:
+  stage: test
+  script:
+    - |
+      if [ -f "images/fun_picture.png" ]; then
+        echo "images/fun_picture.png exists"
+      else
+        echo "images/fun_picture.png does not exist"
+        exit 1
+      fi
+
+check_annotated_tag:
+  stage: tag_check
+  script:
+    - |
+      if git describe --exact-match --tags $(git log -n1 --pretty='%h') >/dev/null 2>&1; then
+        TAG=$(git describe --exact-match --tags $(git log -n1 --pretty='%h'))
+        if git cat-file -t $TAG | grep -q tag; then
+          echo "Annotated tag $TAG found"
+        else
+          echo "Lightweight tag $TAG found, but not an annotated tag"
+          exit 1
+        fi
+      else
+        echo "No tag found on the current commit"
+        exit 1
+      fi
+  rules:
+    - if: $CI_COMMIT_TAG
