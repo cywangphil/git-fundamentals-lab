@@ -1,9 +1,5 @@
 # Lab: Git Fundamentals
 
-## Quiz
-
-Be sure to complete the quiz on Canvas before starting this lab.
-
 ## Git Practice
 
 This week we will go through a very simple git workflow to get you familiar with the process and to confirm that your toolchain works for future assignments.
@@ -11,82 +7,82 @@ This week we will go through a very simple git workflow to get you familiar with
 ### Initial `main` Branch Development
 
 1. Make sure that you have git installed, ssh keys configured, and your Duke GitLab account is setup, as detailed in the [first lab](https://gitlab.oit.duke.edu/MedTechPrototyping/medtech-skill-overview/-/blob/main/lab/Software-Install-Tutorials.md?ref_type=heads#git-version-control).
-2. Create a **fork** (:warning: not a clone :warning:) of this project: https://gitlab.oit.duke.edu/kits/BME-590L-001-F24/git-fundamentals-lab-f24
-3. Clone your forked (:warning: not the parent :warning:) repository to your laptop, which contains the default `README.md` file to your laptop.
-4. Create a new file in your repository called `AboutMe.md` (exact name, including CamelCase) and add the content below, substituting your information for the sections in ALL CAPS:
+1. Create a **fork** (:warning: not a clone :warning:) of this project.
+1. Clone your forked (:warning: not the parent you forked from:warning:) repository to your laptop, which contains the default `README.md` file to your laptop.
 
-```markdown
-# Git Practice
-### My Name (Net ID)
-ENTER YOUR NAME HERE (NET ID HERE)
+### Working on a Branch (Local)
 
-### Favorite Food
-ENTER YOUR FAVORITE FOOD HERE
+1. Switch to the `about_me` branch.
+1. Edit `AboutMe.md` to replace all of the `FILL_ME_IN` placeholders with your own information.
+1. Add and commit these text changes with a meaningful commit message.
+1. Add and commit a new image called `fun_picture.png` to complete that section of the `AboutMe.md` file.
+1. Push this updated branch to the remote of your GitLab repository.  
+1. Confirm that you see your changes on the GitLab website.
 
-### Diet Allergies / Preferences
-ENTER ANY DIET ALLERGIES / PREFERENCES HERE
-```
-
-5. Commit your changes to the `AboutMe.md` file with the following commit message:
-
-```text
-Tell Dr. Palmeri about me to help plan a fun off-campus dinner.
-```
-
-6. Push your commit to the GitLab server (remote).  Confirm that you see your changes on the GitLab website.
-7. Create a new file in your repository called `grade.csv` and add the following content:
-
-```csv
-numerical_grade,letter_grade
-100.0,A+
-```
-
-8. Add and commit this new file with the following commit message:
-
-```text
-Add my desired grade for this class.
-```
-
-9. Create an annotated tag for this commit called `v1.0.0`, with the message `"first annotated tag"`.
-10. Push this new commit and its associated tag to the GitLab server.
-11. Confirm that you can see your latest commit and tag on the GitLab website.
-
-### Lets Use a Branch!
-
-12. Create a new branch locally called `develop` and check it out.
-13. Create a new file in this branch called `color.txt` and edit that file to contain the name of your favorite color.
-14. Add and commit this new file, adding a meaningful commit message.
-15. Push this new commit on the `develop` branch to the GitLab server.
 
 ### Merge Request Time!
 
-14. Create a new Merge Request on the GitLab to merge the `develop` branch into the `main` branch.
-15. Approve your Merge Request on the GitLab website and `Merge` your `develop` branch into `main`.  You do **not** want to *squash* or *rebase* your branch commits.
-16. Checkout the `main` branch on your laptop and pull the latest changes from the GitLab server. 
-17. Confirm that you can see `color.txt` in your `main` branch, along with its associated commit in your git commit history.
+1. Create a new Merge Request on the GitLab to merge the `about_me` branch into the `main` branch.  
+    * Assign the Merge Request to yourself.
+    * You do not need a Reviewer.
+    * You do **not** want to *squash* or *rebase* your branch commits
+    * You do not want to delete the source branch.
+1. Make sure that the GitLab CI script passes.
+1. Approve your Merge Request on the GitLab website and `Merge` your `about_me` branch into `main`.
+1. Checkout the `main` branch on your laptop and pull the latest changes from the GitLab server.
+1. Confirm that you can see the updated `AboutMe.md` file in your `main` branch, along with its associated commit in your git commit history.
 
-### Local Development Branch and Merge
+### Create an Annotated Tag
 
-18. Create a new branch called off of main called `bugfix` and check it out.
-19. Rename `color.txt` to `food.txt` using the [`git mv`](https://git-scm.com/docs/git-mv) command.
-20. Edit the contents of `food.txt` to contain your favorite food instead of your favorite color.
-21. Add and commit this change with a meaningful commit message.
-22. Checkout the `main` branch and merge your `bugfix` branch into `main`.
-23. Create an annotated tag for this commit called `v2.0.0`, with the message `"grade this version!"`.
-24. Push your latest `main` branch and the latest annotated tag to the GitLab server.
-25. Confirm that you can see your latest commit and tag on the GitLab website.  You should **not** see your `bugfix` branch on the GitLab website, as it was only used locally on your laptop.
+1. On `main`, create an annotated tag for this commit associated with your merged `about_me` branch called `v1.0.0`, with the message `"include the about me info"`.
+1. Push this annotated tag to the GitLab server.
+1. Confirm that you can see your latest commit and tag on the GitLab website.
 
-### Check out your old annotated tag
+### Fix a Merge Conflict (Locally)
 
-26. You can checkout `v1.0.0` of your git history using the following command:
+1. Inspect the contents of `AboutDrPalmeri.md' in `main`.
+1. Switch to the `about_dr_p` branch, and look at the content (slightly different) of `AboutDrPalmeri.md`.
+1. Switch back to the `main` branch, and merge the `about_dr_p` branch into `main`.
+    * You will be told that there is a `Merge Conflict`:
 
-```sh
-$ git checkout v1.0.0
-```
+    ```text
+    $ git merge about_dr_p
+    CONFLICT (content): Merge conflict in AboutDrPalmeri.md
+    Automatic merge failed; fix conflicts and then commit the result.
+    ```
 
-27. After doing this, confirm that you can no longer see either the `color.txt` or `food.txt` files.
-28. Once you confirm this, you can checkout the latest version of `main` using `git checkout main`.
+    * `git status` will show you the files that are in conflict, and what your next likely steps will be to resolve this conflict:
+
+    ```text
+    $ git status
+    Your branch is up to date with 'origin/main'.
+
+    You have unmerged paths.
+    (fix conflicts and run "git commit")
+    (use "git merge --abort" to abort the merge)
+
+    Unmerged paths:
+    (use "git add <file>..." to mark resolution)
+            both modified:   AboutDrPalmeri.md
+
+    no changes added to commit (use "git add" and/or "git commit -a") 
+    ```
+
+1. Open `AboutDrPalmeri.md` in your text editor, and inspect the `<<<<<<<`, `=======`, and `>>>>>>>` markers that indicate the conflicting lines.
+1. Keep the version of the conflicting line that is in `main`, and delete the line that was incoming from `about_dr_p`.
+1. Be sure to delete the `<<<<<<<`, `=======`, and `>>>>>>>` markers (lines).
+1. Add and commit this merge conflict resolution.
+1. Create an annotated tag called `v1.0.1` with the message `"fix Dr. P's age"`.
+1. Push your latest version of `main` and the new tag to the GitLab server.
 
 ## What to Submit
 
-Submit screenshots that were taken at the steps specified above to the Gradescope assignment.
+Your fork of this GitLab repository will be running a CI script that will be checking for the following:
+
+* The existence of the added `fun_picture.png` file.
+* The existence of the `v1.0.0` annotated tag.
+* The correct content of `AboutDrPalmeri.md` in the `v1.0.1` annotated tag.
+
+1. Go to the `Build -> Pipelines` page of your GitLab repository.
+1. Take a screenshot of the latest pipeline that shows all of the tests passing.  
+1. Submit this screenshot to Gradescope assignment.
