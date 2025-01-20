@@ -79,8 +79,8 @@ This week we will go through a very simple git workflow to get you familiar with
 
 Your fork of this GitLab repository will be running a CI script that will be checking for the following:
 
-* The existence of the added `fun_picture.png` file.
-* The existence of the `v1.0.0` annotated tag.
+* The existence of the added `images/fun_picture.png` file.
+* The existence of the `v1.0.0` annotated tag with your `AboutMe.md` file.
 * The correct content of `AboutDrPalmeri.md` in the `v1.0.1` annotated tag.
 
 1. Go to the `Build -> Pipelines` page of your GitLab repository.
