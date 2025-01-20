@@ -3,7 +3,7 @@
 ## Name
 
 Full Name: FILL_ME_IN
-Ned ID: FILL_ME_IN
+Net ID: FILL_ME_IN
 
 ## Favorite Food
 
