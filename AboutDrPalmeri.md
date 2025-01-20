@@ -1,6 +1,6 @@
 # About Dr. Palmeri
 
-Age: PUT_YOUR_GUESS_HERE
+Age: 46
 
 Favorite Food: Pasta
 
