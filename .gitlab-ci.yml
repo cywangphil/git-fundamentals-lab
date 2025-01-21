@@ -1,0 +1,111 @@
+image: alpine:latest
+
+stages:
+  - check_image
+  - tag_checks
+  - check_about_me
+  - check_dr_p
+
+check_image_existence:
+  stage: check_image
+  script:
+    - |
+      if [ -f "images/fun_picture.png" ]; then
+        echo "images/fun_picture.png exists"
+      else
+        echo "images/fun_picture.png does not exist"
+        exit 1
+      fi
+
+check_v1_0_0_tag:
+  stage: tag_checks
+  before_script:
+    - apk update
+    - apk add --no-cache git
+  script:
+    - git fetch --tags
+    - |
+      if git rev-parse -q --verify "refs/tags/v1.0.0" >/dev/null; then
+        echo "Tag v1.0.0 exists"
+      else
+        echo "Tag v1.0.0 does not exist"
+        exit 1
+      fi
+
+check_v1_0_1_tag:
+  stage: tag_checks
+  before_script:
+    - apk update
+    - apk add --no-cache git
+  script:
+    - git fetch --tags
+    - |
+      if git rev-parse -q --verify "refs/tags/v1.0.1" >/dev/null; then
+        echo "Tag v1.0.1 exists"
+      else
+        echo "Tag v1.0.1 does not exist"
+        exit 1
+      fi
+
+check_about_me:
+  stage: check_about_me
+  script:
+    - |
+      if [ -f "AboutMe.md" ]; then
+        echo "AboutMe.md exists"
+        if grep -q "FILL_ME_IN" AboutMe.md; then
+          echo "Error: The file still contains FILL_ME_IN string(s)."
+          exit 1
+        else
+          echo "Success: The file does not contain any FILL_ME_IN string(s)."
+        fi
+      else
+        echo "AboutMe.md does not exist"
+        exit 1
+      fi
+
+check_dr_p:
+  stage: check_dr_p
+  script:
+    - |
+      if [ -f "AboutDrPalmeri.md" ]; then
+        echo "AboutDrPalmeri.md exists"
+      else
+        echo "AboutMe.md does not exist"
+        exit 1
+      fi
+
+      if grep -q "46 years young" AboutDrPalmeri.md; then
+        echo "Success: The file has the correct age statement."
+      else
+        echo "Error: The file is missing the correct age statement."
+        exit 1
+      fi
+
+      if grep -q "HEAD" AboutDrPalmeri.md; then
+        echo "Error: The file still has some merge conflict annotation (HEAD)."
+        exit 1
+      else
+        echo "Success: The file has the merge conflict annotation removed."
+      fi
+      
+      if grep -q "====" AboutDrPalmeri.md; then
+        echo "Error: The file still has some merge conflict annotation (====)."
+        exit 1
+      else
+        echo "Success: The file has the merge conflict annotation removed."
+      fi
+
+      if grep -q "<<<<" AboutDrPalmeri.md; then
+        echo "Error: The file still has some merge conflict annotation (<<<<)."
+        exit 1
+      else
+        echo "Success: The file has the merge conflict annotation removed."
+      fi
+
+      if grep -q ">>>>" AboutDrPalmeri.md; then
+        echo "Error: The file still has some merge conflict annotation (>>>>)."
+        exit 1
+      else
+        echo "Success: The file has the merge conflict annotation removed."
+      fi
