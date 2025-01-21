@@ -17,8 +17,7 @@ This week we will go through a very simple git workflow to get you familiar with
 1. Add and commit these text changes with a meaningful commit message.
 1. Add and commit a new image file named `fun_picture.png` in a directory called `images/` to complete that section of the `AboutMe.md` file.
 1. Push this updated branch to the remote of your GitLab repository.  
-1. Confirm that you see your changes on the GitLab website.
-
+1. Confirm that you can see your latest commit on this branch on the GitLab website.
 
 ### Merge Request Time!
 
@@ -27,20 +26,27 @@ This week we will go through a very simple git workflow to get you familiar with
     * You do not need a Reviewer.
     * You do **not** want to *squash* or *rebase* your branch commits
     * You do not want to delete the source branch.
-1. Make sure that the GitLab CI script passes.
-1. Approve your Merge Request on the GitLab website and `Merge` your `about_me` branch into `main`.
+1. Check that the `check_image` and `check_about_me` pipline jobs have passed.
+    * `Build -> Pipelines`
+    * Click on the latest pipeline 
+    * Click on the `check_image` or `check_about_me` job to see the output of the test if it `Failed`.
+1. If the pipeline jobs for this branch have failed, you will need to fix the issue(s) and push the changes to your `about_me` branch.
+    * If you are not sure what the issue is, click on the failed job to see the output of the test.
+    * If you are not sure how to fix it, ask for help!
+1. Once your CI jobs pass, approve your Merge Request on the GitLab website and `Merge` your `about_me` branch into `main`.
 1. Checkout the `main` branch on your laptop and pull the latest changes from the GitLab server.
 1. Confirm that you can see the updated `AboutMe.md` file in your `main` branch, along with its associated commit in your git commit history.
 
 ### Create an Annotated Tag
 
 1. On `main`, create an annotated tag for this commit associated with your merged `about_me` branch called `v1.0.0`, with the message `"include the about me info"`.
-1. Push this annotated tag to the GitLab server.
+1. Push this annotated tag to the GitLab server (`origin`).
 1. Confirm that you can see your latest commit and tag on the GitLab website.
+1. You should see that the `check_v1_0_0_tag` pipeline job has passed if this was successful.
 
 ### Fix a Merge Conflict (Locally)
 
-1. Inspect the contents of `AboutDrPalmeri.md' in `main`.
+1. Inspect the contents of `AboutDrPalmeri.md` in `main`.
 1. Switch to the `about_dr_p` branch, and look at the content (slightly different) of `AboutDrPalmeri.md`.
 1. Switch back to the `main` branch, and merge the `about_dr_p` branch into `main`.
     * You will be told that there is a `Merge Conflict`:
@@ -68,21 +74,21 @@ This week we will go through a very simple git workflow to get you familiar with
     no changes added to commit (use "git add" and/or "git commit -a") 
     ```
 
-1. Open `AboutDrPalmeri.md` in your text editor, and inspect the `<<<<<<<`, `=======`, and `>>>>>>>` markers that indicate the conflicting lines.
+1. Staying on the `main` branch, open `AboutDrPalmeri.md` in your text editor, and inspect the `<<<<<<<`, `=======`, and `>>>>>>>` markers that indicate the conflicting lines.
 1. Keep the version of the conflicting line that is in `main`, and delete the line that was incoming from `about_dr_p`.
 1. Be sure to delete the `<<<<<<<`, `=======`, and `>>>>>>>` markers (lines).
 1. Add and commit this merge conflict resolution.
 1. Create an annotated tag called `v1.0.1` with the message `"fix Dr. P's age"`.
-1. Push your latest version of `main` and the new tag to the GitLab server.
+1. Push your latest commits and tags to `main` on the GitLab server (`origin`).
+1. All of your CI jobs should pass if everything was successful.
 
 ## What to Submit
 
-Your fork of this GitLab repository will be running a CI script that will be checking for the following:
-
-* The existence of the added `images/fun_picture.png` file.
-* The existence of the `v1.0.0` annotated tag with your `AboutMe.md` file.
-* The correct content of `AboutDrPalmeri.md` in the `v1.0.1` annotated tag.
+Your fork of this GitLab repository will be running this CI script: 
 
 1. Go to the `Build -> Pipelines` page of your GitLab repository.
-1. Take a screenshot of the latest pipeline that shows all of the tests passing.  
-1. Submit this screenshot to Gradescope assignment.
+1. Take a screenshot of the latest pipeline that shows all of the tests passing, along with your repository information, as shown below (except all of those `Failed` tests should report `Passed`).
+
+    ![ci_pipeline](images/ci_pipeline.png)
+
+1. Submit this screenshot to Gradescope assignment, along with completing the prompted questions.
