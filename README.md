@@ -84,7 +84,7 @@ This week we will go through a very simple git workflow to get you familiar with
 
 ## What to Submit
 
-Your fork of this GitLab repository will be running this CI script: 
+Your fork of this GitLab repository will be running this CI script: [`.gitlab-ci.yml`](.gitlab-ci.yml)
 
 1. Go to the `Build -> Pipelines` page of your GitLab repository.
 1. Take a screenshot of the latest pipeline that shows all of the tests passing, along with your repository information, as shown below (except all of those `Failed` tests should report `Passed`).
