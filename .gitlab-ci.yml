@@ -1,13 +1,11 @@
 image: alpine:latest
 
 stages:
-  - check_image
-  - tag_checks
   - check_about_me
-  - check_dr_p
+  - check_resolve_merge_conflict
 
 check_image_existence:
-  stage: check_image
+  stage: about_me
   script:
     - |
       if [ -f "images/fun_picture.png" ]; then
@@ -18,7 +16,7 @@ check_image_existence:
       fi
 
 check_v1_0_0_tag:
-  stage: tag_checks
+  stage: check_about_me
   before_script:
     - apk update
     - apk add --no-cache git
@@ -33,7 +31,7 @@ check_v1_0_0_tag:
       fi
 
 check_v1_0_1_tag:
-  stage: tag_checks
+  stage: check_resolve_merge_conflict
   before_script:
     - apk update
     - apk add --no-cache git
@@ -65,7 +63,7 @@ check_about_me:
       fi
 
 check_dr_p:
-  stage: check_dr_p
+  stage: check_resolve_merge_conflict
   script:
     - |
       if [ -f "AboutDrPalmeri.md" ]; then
