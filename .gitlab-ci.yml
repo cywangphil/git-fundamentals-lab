@@ -5,7 +5,7 @@ stages:
   - check_resolve_merge_conflict
 
 check_image_existence:
-  stage: about_me
+  stage: check_about_me
   script:
     - |
       if [ -f "images/fun_picture.png" ]; then
