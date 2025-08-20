@@ -73,7 +73,7 @@ check_dr_p:
         exit 1
       fi
 
-      if grep -q "46 years young" AboutDrPalmeri.md; then
+      if grep -q "47 years young" AboutDrPalmeri.md; then
         echo "Success: The file has the correct age statement."
       else
         echo "Error: The file is missing the correct age statement."
