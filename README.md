@@ -1,4 +1,4 @@
- [![pipeline status](https://gitlab.oit.duke.edu/mlp6/git-fundamentals-lab/badges/main/pipeline.svg)](https://gitlab.oit.duke.edu/mlp6/git-fundamentals-lab/-/commits/main) 
+[![pipeline status](https://gitlab.oit.duke.edu/EmbeddedMedicalDevices/git-fundamentals-lab/badges/main/pipeline.svg)](https://gitlab.oit.duke.edu/EmbeddedMedicalDevices/git-fundamentals-lab/-/commits/main) 
 
 # Lab: Git Fundamentals
 
