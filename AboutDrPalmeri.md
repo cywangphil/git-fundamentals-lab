@@ -1,6 +1,6 @@
 # About Dr. Palmeri
 
-**Age:** 46 years young
+**Age:** 47 years young
 
 **Favorite Food:** Pasta
 
