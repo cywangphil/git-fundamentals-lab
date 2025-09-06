@@ -2,16 +2,16 @@
 
 ## Name
 
-Full Name: FILL_ME_IN
-Net ID: FILL_ME_IN
+Full Name: Chih-Yu Phil Wang
+Net ID: cw556
 
 ## Favorite Food
 
-My favorite food is FILL_ME_IN.
+My favorite food is beef noodle.
 
 ## Fun Fact
 
-The fun fact that I shared on the first day of class was FILL_ME_IN.
+The fun fact that I shared on the first day of class was I knew how to drive a tank.
 
 ## Fun Picture
 
